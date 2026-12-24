@@ -69,6 +69,14 @@ public enum AutoQuitEvaluator {
         return max(observed, sessionActiveSince)
     }
 
+    /// Asked again right before each request goes out. Requests are spaced apart, so the person may
+    /// have switched to the app since the decision was made at `decidedAt`.
+    public static func isStillIdle(_ id: ApplicationIdentity, decidedAt: Date, lastActive: Date?, frontmostPID: Int32?) -> Bool {
+        if id.pid == frontmostPID { return false }
+        guard let lastActive else { return true }
+        return lastActive <= decidedAt
+    }
+
     public static func evaluate(
         apps: [RunningApplication],
         policies: PolicySet,

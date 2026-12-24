@@ -2,6 +2,13 @@
 
 All notable changes to Quitter. Versions follow [Semantic Versioning](https://semver.org): **major** for breaking or data-format changes, **minor** for new features, **patch** for fixes and polish.
 
+## [1.2.2] - 2026-12-24
+
+- One damaged Keep Open rule no longer makes Quitter ignore the others.
+- Auto Quit checks again right before it acts, and leaves an app you've gone back to.
+- Settings changed just before you quit Quitter are saved.
+- The About window has a new look.
+
 ## [1.2.1] - 2026-11-06
 
 - A sharper app icon, made from higher-resolution artwork.

@@ -61,7 +61,9 @@ final class ApplicationStore {
     func handle(for id: ApplicationIdentity) -> NSRunningApplication? {
         if let handle = handles[id] { return handle }
         // Fall back to the system in case the refresh has not caught up.
-        guard let running = NSRunningApplication(processIdentifier: id.pid), running.launchDate == id.launchDate else { return nil }
+        // Without a launch date a reused PID can't be told apart, and this handle may be force quit.
+        guard let launched = id.launchDate, let running = NSRunningApplication(processIdentifier: id.pid),
+              running.launchDate == launched else { return nil }
         return running
     }
 
@@ -101,7 +103,9 @@ final class ApplicationStore {
         if snapshots != apps { apps = snapshots }
 
         let liveIDs = Set(nextHandles.keys)
-        lastActive = lastActive.filter { liveIDs.contains($0.key) }
+        if lastActive.keys.contains(where: { !liveIDs.contains($0) }) {
+            lastActive = lastActive.filter { liveIDs.contains($0.key) }
+        }
         let reconciled = SelectionReconciler.reconcile(selection, with: snapshots)
         if reconciled != selection { selection = reconciled }
 

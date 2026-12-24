@@ -263,6 +263,13 @@ final class ApplicationActionService {
             run.update(item.id, to: .done(.skipped, .notRunning))
             return
         }
+        if run.trigger == .automation,
+           !AutoQuitEvaluator.isStillIdle(item.id, decidedAt: run.startedAt, lastActive: applications.lastActive[item.id],
+                                          frontmostPID: applications.frontmostPID) {
+            DiagnosticLog.info("Auto Quit: \(item.app.displayName) is in use again; left open.")
+            run.update(item.id, to: .done(.skipped, .notEligible))
+            return
+        }
         switch item.kind {
         case .hide:
             // The return value only says whether the request was delivered;

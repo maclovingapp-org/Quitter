@@ -27,6 +27,9 @@ final class PolicyStore {
         }
     }
 
+    /// Waits for changes still being written. Called as Quitter quits.
+    func flush() { writer.sync {} }
+
     private func persist() {
         let snapshot = policies
         let store = store

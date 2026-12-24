@@ -30,6 +30,9 @@ final class SettingsStore {
         }
     }
 
+    /// Waits for changes still being written. Called as Quitter quits.
+    func flush() { writer.sync {} }
+
     private func persist() {
         let snapshot = settings
         let store = store

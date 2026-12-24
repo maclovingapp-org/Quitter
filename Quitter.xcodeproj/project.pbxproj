@@ -75,6 +75,7 @@
 		3F189CF4494015BB8759651F /* GlobalShortcutService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalShortcutService.swift; sourceTree = "<group>"; };
 		3F5205FB8FC48267F2CD5E20 /* KeepOpenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepOpenView.swift; sourceTree = "<group>"; };
 		3FBA15FD04B94EC72730AE60 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		40C1D2F5DA226511011AA0FE /* Quitter */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Quitter; path = .; sourceTree = SOURCE_ROOT; };
 		4442EAB070B0FBFB1F33EB1B /* LaunchAtLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginService.swift; sourceTree = "<group>"; };
 		47B54FF4D36384FC2F4BD9BC /* Paths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Paths.swift; sourceTree = "<group>"; };
 		4A164EBFA8B5657BF0C22E55 /* SessionStateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStateService.swift; sourceTree = "<group>"; };
@@ -92,7 +93,6 @@
 		9ACDF7834C6F1F96E4EFF661 /* SurfaceGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceGlass.swift; sourceTree = "<group>"; };
 		A646F6548F74B9A74DDC9E1F /* WindowRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowRouter.swift; sourceTree = "<group>"; };
 		AE1CFE3B84E3D37155DEFAEA /* Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Commands.swift; sourceTree = "<group>"; };
-		B5100DEB5CB9ADB6F1BDBA0B /* macloving-website-release-b3d49e */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "macloving-website-release-b3d49e"; path = .; sourceTree = SOURCE_ROOT; };
 		BE0E512FF59D5A03B985817C /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
 		BE6F48C91EFD1D013D1C7BAA /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		C632E2BDFFBC68B513D8D8B5 /* QuitterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitterApp.swift; sourceTree = "<group>"; };
@@ -195,7 +195,7 @@
 		524E59D88B460E60625729D4 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				B5100DEB5CB9ADB6F1BDBA0B /* macloving-website-release-b3d49e */,
+				40C1D2F5DA226511011AA0FE /* Quitter */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -359,7 +359,7 @@
 			mainGroup = 877DF6BCF84FD3D733A40578;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				7208C27C49DA2FF2421EE16E /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+				F222DC68D12F818A71DCAEA5 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
 				DC10E972A7C6AF93F3515A28 /* XCLocalSwiftPackageReference "." */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -658,7 +658,7 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		7208C27C49DA2FF2421EE16E /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+		F222DC68D12F818A71DCAEA5 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
 			requirement = {
@@ -675,7 +675,7 @@
 		};
 		5BC85F2D964D11A1DAE36A48 /* MaclovingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 7208C27C49DA2FF2421EE16E /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			package = F222DC68D12F818A71DCAEA5 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingKit;
 		};
 /* End XCSwiftPackageProductDependency section */

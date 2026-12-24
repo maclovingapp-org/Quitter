@@ -40,6 +40,17 @@ public struct KeepOpenRule: Codable, Sendable, Hashable, Identifiable {
         self.behavior = behavior
         self.dateAdded = dateAdded
     }
+
+    /// Only the bundle identifier is essential. Anything else unreadable (a behavior from a newer
+    /// version, say) falls back to the safest choice: keep the app running.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        bundleIdentifier = try c.decode(String.self, forKey: .bundleIdentifier)
+        displayName = (try? c.decode(String.self, forKey: .displayName)) ?? bundleIdentifier
+        bundlePath = try? c.decodeIfPresent(String.self, forKey: .bundlePath)
+        behavior = (try? c.decode(KeepOpenBehavior.self, forKey: .behavior)) ?? .keepRunning
+        dateAdded = (try? c.decode(Date.self, forKey: .dateAdded)) ?? .now
+    }
 }
 
 /// A per-app opt-in to inactivity-based quitting. Always uses a normal quit.
@@ -63,7 +74,8 @@ public struct AutoQuitRule: Codable, Sendable, Hashable, Identifiable {
         self.dateAdded = dateAdded
     }
 
-    public var idleInterval: TimeInterval { TimeInterval(idleMinutes) * 60 }
+    /// Clamped here too: the value can come straight from the file, and zero would mean "quit now".
+    public var idleInterval: TimeInterval { TimeInterval(AutoQuitDuration.clamp(idleMinutes)) * 60 }
 }
 
 /// Everything Quitter persists about specific apps.
@@ -78,8 +90,15 @@ public struct PolicySet: Codable, Sendable, Equatable {
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        keepOpen = try c.decodeIfPresent([String: KeepOpenRule].self, forKey: .keepOpen) ?? [:]
-        autoQuit = try c.decodeIfPresent([String: AutoQuitRule].self, forKey: .autoQuit) ?? [:]
+        // Rule by rule: one unreadable rule must not take the others with it, because an app whose
+        // Keep Open rule is lost would be quit by the next Quit All.
+        keepOpen = try c.decodeIfPresent([String: Tolerant<KeepOpenRule>].self, forKey: .keepOpen)?.compactMapValues(\.value) ?? [:]
+        autoQuit = try c.decodeIfPresent([String: Tolerant<AutoQuitRule>].self, forKey: .autoQuit)?.compactMapValues(\.value) ?? [:]
+    }
+
+    private struct Tolerant<Rule: Decodable>: Decodable {
+        var value: Rule?
+        init(from decoder: any Decoder) throws { value = try? Rule(from: decoder) }
     }
 
     public func keepOpenRule(for app: RunningApplication) -> KeepOpenRule? {

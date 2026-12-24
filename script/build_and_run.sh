@@ -127,7 +127,7 @@ PLIST
 
 # 6. Sign the fixture for local use with the Apple Development certificate of your team. SIGN_IDENTITY
 #    overrides it; ad hoc when the certificate is missing.
-SIGN_IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null | sed -n 's/.*"\(Apple Development: [^"]*\)".*/\1/p' | head -n1)}"
+SIGN_IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null | sed -n 's/.*"\(Apple Development: Your Name ([^"]*)\)".*/\1/p' | head -n1)}"
 step "Signing (${SIGN_IDENTITY:-ad hoc, no Apple Development certificate for your team})"
 codesign --force --sign "${SIGN_IDENTITY:--}" --timestamp=none "$FIXTURE_APP" >"$LOG_DIR/codesign.log" 2>&1 \
   || { cat "$LOG_DIR/codesign.log" >&2; fail "signing failed for $FIXTURE_APP"; }

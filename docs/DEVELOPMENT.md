@@ -13,9 +13,7 @@ Requirements: macOS 26 or later, Xcode 26 or later (Swift 6.2 toolchain).
 swift test                           # unit tests (QuitterCore)
 ```
 
-The script builds with SwiftPM, stages a real bundle at `dist/Quitter.app` (Info.plist,
-compiled Icon Composer icon, ad-hoc signature), and launches it with `open -n`. It also stages
-`dist/QuitterFixture.app`, a harmless test app (see QA below).
+The script builds with SwiftPM, stages a real bundle at `dist/Quitter.app` (Info.plist, compiled Icon Composer icon, ad-hoc signature), and launches it with `open -n`. It also stages `dist/QuitterFixture.app`, a harmless test app (see QA below).
 
 ## What it does
 

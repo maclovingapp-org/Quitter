@@ -53,7 +53,7 @@ Use it to:
 2. Open the disk image and drag Quitter to Applications.
 3. Open it. Quitter checks macloving.app for updates and installs them when you agree.
 
-The download is signed and notarized by Apple. It's free and needs no account.
+The download is signed and notarized by Apple. It's free, with no Macloving account.
 
 ## Requirements
 

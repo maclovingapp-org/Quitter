@@ -33,6 +33,9 @@ final class ActivityStore {
         DiagnosticLog.info("Activity history cleared.")
     }
 
+    /// Waits for changes still being written. Called as Quitter quits.
+    func flush() { writer.sync {} }
+
     private func persist() {
         let snapshot = log
         let store = store
